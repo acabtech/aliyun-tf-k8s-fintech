@@ -1,0 +1,44 @@
+site_name: Aliyun Fintech Reference (ACK)
+site_description: Reference Terraform + ACK + Konfigure + Kustomize architecture for a medium-throughput fintech platform on Alibaba Cloud
+repo_name: acabtech/aliyun-tf-k8s-fintech
+repo_url: https://github.com/acabtech/aliyun-tf-k8s-fintech
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: teal
+      accent: amber
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - Architecture: architecture.md
+  - Terraform: terraform.md
+  - Deployment: deployment.md
+  - Security: security.md
+  - Operations: operations.md
+  - Go App: app.md
+  - Validation Report: validation-report.md
+  - ADRs:
+      - 001 - ECS Baseline: adr/001-ecs-baseline.md
+      - 002 - ACK + Konfigure + Kustomize: adr/002-ack-konfigure-kustomize.md

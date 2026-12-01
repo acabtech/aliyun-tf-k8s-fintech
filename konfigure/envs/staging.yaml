@@ -1,0 +1,7 @@
+APP_ENV: staging
+DB_HOST: postgres.staging.internal:5432
+REDIS_ADDR: redis.staging.internal:6379
+KAFKA_BROKERS: kafka.staging.internal:9092
+OSS_BUCKET: fintech-staging-app-data
+LOG_LEVEL: info
+ALB_CERTIFICATE_ID: REPLACE_ME_STAGING_CERT_ID

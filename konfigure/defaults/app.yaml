@@ -1,0 +1,10 @@
+# Shared defaults - rendered by scripts/render-konfigure.py
+APP_ENV: dev
+PORT: "8080"
+DB_HOST: postgres.internal:5432
+DB_NAME: fintech
+REDIS_ADDR: redis.internal:6379
+KAFKA_BROKERS: kafka.internal:9092
+OSS_BUCKET: fintech-app-data
+LOG_LEVEL: info
+ALB_CERTIFICATE_ID: REPLACE_ME_CERT_ID

@@ -1,0 +1,7 @@
+APP_ENV: dev
+DB_HOST: postgres.dev.internal:5432
+REDIS_ADDR: redis.dev.internal:6379
+KAFKA_BROKERS: kafka.dev.internal:9092
+OSS_BUCKET: fintech-dev-app-data
+LOG_LEVEL: debug
+ALB_CERTIFICATE_ID: REPLACE_ME_DEV_CERT_ID

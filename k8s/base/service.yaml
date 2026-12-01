@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fintech-api
+  namespace: fintech
+  labels:
+    app.kubernetes.io/name: fintech-api
+    app.kubernetes.io/part-of: fintech-platform
+spec:
+  selector:
+    app.kubernetes.io/name: fintech-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+  type: ClusterIP

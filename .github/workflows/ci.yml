@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    name: Go checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - name: Format check
+        run: test -z "$(gofmt -l .)"
+      - name: Vet
+        run: go vet ./...
+      - name: Build
+        run: go build ./...
+      - name: Test
+        run: go test ./...
+
+  terraform:
+    name: Terraform checks
+    runs-on: ubuntu-latest
+    env:
+      ALICLOUD_ACCESS_KEY: dummy_ci_key
+      ALICLOUD_SECRET_KEY: dummy_ci_secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
+      - name: Format check
+        run: terraform -chdir=terraform fmt -recursive -check
+      - name: Init
+        run: terraform -chdir=terraform/envs/prod init -backend=false -input=false
+      - name: Validate
+        run: terraform -chdir=terraform/envs/prod validate
+
+  kustomize:
+    name: Konfigure + Kustomize
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Render Konfigure
+        run: |
+          python3 scripts/render-konfigure.py --env dev
+          python3 scripts/render-konfigure.py --env staging
+          python3 scripts/render-konfigure.py --env prod
+      - name: Setup Kustomize
+        uses: imranismail/setup-kustomize@v2
+      - name: Build overlays
+        run: |
+          kustomize build k8s/overlays/dev
+          kustomize build k8s/overlays/staging
+          kustomize build k8s/overlays/prod

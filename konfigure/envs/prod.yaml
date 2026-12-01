@@ -1,0 +1,7 @@
+APP_ENV: prod
+DB_HOST: postgres.prod.internal:5432
+REDIS_ADDR: redis.prod.internal:6379
+KAFKA_BROKERS: kafka.prod.internal:9092
+OSS_BUCKET: fintech-prod-app-data
+LOG_LEVEL: info
+ALB_CERTIFICATE_ID: REPLACE_ME_PROD_CERT_ID
