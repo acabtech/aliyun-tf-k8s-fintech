@@ -14,13 +14,8 @@ generatorOptions:
 
 patches:
   - path: generated/ingress-cert-patch.yaml
-  - target:
-      kind: Deployment
-      name: fintech-api
-    patch: |-
-      - op: replace
-        path: /spec/replicas
-        value: 1
+
+# No replicas patch: base HPA (minReplicas: 2) owns spec.replicas.
 
 images:
   - name: fintech-api

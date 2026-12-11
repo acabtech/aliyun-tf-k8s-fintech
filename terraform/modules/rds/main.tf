@@ -37,7 +37,7 @@ resource "alicloud_rds_account" "app" {
   account_name                = var.db_username
   account_password_wo         = var.db_password
   account_password_wo_version = 1
-  account_type                = "Super" # Narrow to Normal + explicit privileges for production.
+  account_type                = "Normal" # Least privilege: explicit DB-level grant via alicloud_db_account_privilege below.
 }
 
 resource "alicloud_db_account_privilege" "app" {
