@@ -53,7 +53,7 @@ metadata:
   name: fintech-api
   namespace: fintech
   annotations:
-    alb.ingress.kubernetes.io/certificate-id: {cert}
+    alb.ingress.k8s.alibaba.com/certificate-id: {cert}
 """
     (out / "ingress-cert-patch.yaml").write_text(patch)
     print(f"rendered {args.env} -> {out}")

@@ -14,4 +14,6 @@ resource "alicloud_kvstore_instance" "this" {
   tags              = var.tags
 
   # For production, configure backup policy, whitelist via private IP/security group, and auth.
+  # Note: alicloud_kvstore_instance in this provider version exposes no CMK/TDE argument; validate
+  # provider schema before assuming at-rest encryption is wired for Redis.
 }

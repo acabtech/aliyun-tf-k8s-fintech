@@ -4,4 +4,4 @@ metadata:
   name: fintech-api
   namespace: fintech
   annotations:
-    alb.ingress.kubernetes.io/certificate-id: REPLACE_ME_STAGING_CERT_ID
+    alb.ingress.k8s.alibaba.com/certificate-id: REPLACE_ME_STAGING_CERT_ID

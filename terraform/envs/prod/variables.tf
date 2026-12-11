@@ -117,10 +117,10 @@ variable "redis_instance_class" {
   default     = "redis.master.mid.default"
 }
 
-variable "kafka_instance_type" {
-  description = "Aliyun Kafka instance type/spec. Validate against region."
+variable "kafka_spec_type" {
+  description = "Aliyun Kafka instance spec type (e.g. professional). Validate against region."
   type        = string
-  default     = "alikafka.hw.2xlarge"
+  default     = "professional"
 }
 
 variable "kafka_disk_size" {

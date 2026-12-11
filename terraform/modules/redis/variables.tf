@@ -18,10 +18,6 @@ variable "instance_class" {
   type = string
 }
 
-variable "kms_key_id" {
-  type = string
-}
-
 variable "primary_zone_id" {
   description = "Primary zone for the Redis instance."
   type        = string

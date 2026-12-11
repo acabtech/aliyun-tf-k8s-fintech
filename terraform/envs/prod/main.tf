@@ -73,7 +73,6 @@ module "redis" {
   primary_zone_id       = var.availability_zones[0]
   secondary_zone_id     = var.availability_zones[1]
   allowed_ingress_cidrs = var.app_cidrs
-  kms_key_id            = module.kms.kms_key_id
   tags                  = local.common_tags
 }
 
@@ -84,7 +83,7 @@ module "kafka" {
   vpc_id            = module.network.vpc_id
   vswitch_id        = module.network.data_vswitch_ids[0]
   security_group_id = module.security.data_security_group_id
-  instance_type     = var.kafka_instance_type
+  spec_type         = var.kafka_spec_type
   disk_size         = var.kafka_disk_size
   tags              = local.common_tags
 }
