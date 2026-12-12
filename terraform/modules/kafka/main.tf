@@ -8,7 +8,7 @@ resource "alicloud_alikafka_instance" "this" {
   vswitch_id      = var.vswitch_id
   security_group  = var.security_group_id
   paid_type       = "PostPaid"
-  spec_type       = "professional"
+  spec_type       = var.spec_type
   service_version = "2.6.2"
   config = jsonencode({
     "enable.acl" = "true"

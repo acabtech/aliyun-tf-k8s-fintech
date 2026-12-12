@@ -10,8 +10,9 @@ variable "vswitch_id" {
 variable "security_group_id" {
   type = string
 }
-variable "instance_type" {
-  type = string
+variable "spec_type" {
+  description = "Kafka instance spec type (e.g. professional). Validate against your region."
+  type        = string
 }
 variable "disk_size" {
   type = number

@@ -4,15 +4,13 @@ metadata:
   name: fintech-api
   namespace: fintech
   annotations:
-    # ALB Ingress Controller - validate annotation keys/values against your ACK addon version.
-    alb.ingress.kubernetes.io/scheme: internet-facing
-    alb.ingress.kubernetes.io/target-type: ip
-    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
-    alb.ingress.kubernetes.io/healthcheck-path: /healthz
-    alb.ingress.kubernetes.io/healthcheck-protocol: HTTP
-    alb.ingress.kubernetes.io/backend-protocol: HTTP
-    # Replace with ACM certificate ID in overlay/konfigure-generated patch.
-    alb.ingress.kubernetes.io/certificate-id: REPLACE_ME_CERT_ID
+    # ALB Ingress Controller (ACK) - validate annotation keys/values against your ACK addon version.
+    alb.ingress.k8s.alibaba.com/address-type: Internet
+    alb.ingress.k8s.alibaba.com/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.k8s.alibaba.com/healthcheck-path: /healthz
+    alb.ingress.k8s.alibaba.com/healthcheck-protocol: HTTP
+    # Replace with Aliyun ALB certificate ID in overlay/konfigure-generated patch.
+    alb.ingress.k8s.alibaba.com/certificate-id: REPLACE_ME_CERT_ID
 spec:
   ingressClassName: alb
   rules:
