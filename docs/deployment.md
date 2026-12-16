@@ -16,8 +16,9 @@ flowchart TD
 ## Config render flow
 
 ```bash
+mkdir -p .build
 python3 scripts/render-konfigure.py --env prod
-kustomize build k8s/overlays/prod > /tmp/opencode/prod.yaml
+kustomize build k8s/overlays/prod > .build/prod.yaml
 kubectl apply -k k8s/overlays/prod
 ```
 

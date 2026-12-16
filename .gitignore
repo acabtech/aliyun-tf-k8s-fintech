@@ -28,3 +28,6 @@ app/bin/
 # MkDocs
 site/
 .cache/
+
+# Rendered manifests
+.build/
