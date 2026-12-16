@@ -24,10 +24,13 @@ render-staging:
 render-prod:
 	python3 scripts/render-konfigure.py --env prod
 
+OUT_DIR ?= .build
+
 kustomize-build: render-dev render-staging render-prod
-	kustomize build k8s/overlays/dev > /tmp/opencode/kustomize-dev.yaml
-	kustomize build k8s/overlays/staging > /tmp/opencode/kustomize-staging.yaml
-	kustomize build k8s/overlays/prod > /tmp/opencode/kustomize-prod.yaml
+	mkdir -p $(OUT_DIR)
+	kustomize build k8s/overlays/dev > $(OUT_DIR)/kustomize-dev.yaml
+	kustomize build k8s/overlays/staging > $(OUT_DIR)/kustomize-staging.yaml
+	kustomize build k8s/overlays/prod > $(OUT_DIR)/kustomize-prod.yaml
 
 validate:
 	./scripts/validate.sh
