@@ -8,7 +8,7 @@ resource "alicloud_kvstore_instance" "this" {
   zone_id           = var.primary_zone_id
   secondary_zone_id = var.secondary_zone_id # Multi-AZ HA replica placement.
   payment_type      = "PostPaid"
-  password          = null # Prefer secret injection patterns; set if required by your policy.
+  password          = null                      # Prefer secret injection patterns; set if required by your policy.
   security_ips      = var.allowed_ingress_cidrs # Empty whitelist defaults to loopback and would block app access.
   tags              = var.tags
 
